@@ -22,6 +22,7 @@ Finally we will use Gatling to test load a QBit example (simple rest server). Al
 
 First we need to download Gatling, you can download the latest version 2.1.7 from here __http://gatling.io/#/download__. Copy its contents to a folder called `gatling-2.1.7`:
 
+#### Copy Gatling contents into 'gatling-2.1.7
 ```bash
 cd /opt
 sudo mv ~/Downloads/gatling-charts-highcharts-bundle-2.1.7 /opt/gatling-2.1.7
@@ -29,6 +30,7 @@ sudo mv ~/Downloads/gatling-charts-highcharts-bundle-2.1.7 /opt/gatling-2.1.7
 
 To record a scenario we need to launch the recorder GUI:
 
+#### Start Gatling's recorder GUI
 ```bash 
 cd /opt
 ./gatling-2.1.7/bin/recorder.sh
@@ -61,6 +63,7 @@ __Tags__: To make your scenario is more clear you can add notes or tags to your 
 
 - Then stop and save the recording, if you go to __/opt/gatling-2.1.7/user-files/simulations__ you will notice that a file called `BasicSimulation.scala` has been created:
 
+#### Open BasicSimulation.scala
 ```bash
 open /opt/gatling-2.1.7/user-files/simulations/BasicSimulation.scala
 ```
@@ -128,12 +131,14 @@ class BasicSimulation extends Simulation {
 
 Note the simulation is generated in Scala as you can see, also the pauses between requests are taken into account when you are recording. This recording generated a simulation called `computerdatabase.BasicSimulation`, now we can run this simulation to test load the server, to do so we need to run `gatling.sh`:
 
+#### Run Gatling to run a scenario
 ```bash
 ./gatling-2.1.7/bin/gatling.sh
 ```
 
-we should see a menu for available simulations and `computerdatabase.BasicSimulation` should be one of them:
+We should see a menu for available simulations and `computerdatabase.BasicSimulation` should be one of them:
 
+#### Available simulations
 ```bash
 Choose a simulation number:
      [0] computerdatabase.BasicSimulation
@@ -144,8 +149,9 @@ Choose a simulation number:
      [5] computerdatabase.advanced.AdvancedSimulationStep05
 ```
 
-we can choose it by its number. Hit 0 and enter three times:
+We can choose it by its number. Hit 0 and enter three times:
 
+#### Choosing a simulation
 ```bash
 0
 Select simulation id (default is 'basicsimulation'). Accepted characters are a-z, A-Z, 0-9, - and _
@@ -156,6 +162,7 @@ Simulation simplerestserver.BasicSimulation started...
 ```
 Then test loading will start by using the simulation created with the recording, here is the bash output:
 
+#### Simulation's bash output
 ```bash
 Simulation computerdatabase.BasicSimulation started...
 
@@ -261,6 +268,7 @@ Parsing log file(s) done
 
 And finally it will generate a report for the results followed by a html link for a detailed and a colourful report:
 
+#### Global report
 ```bash
 Generating reports...
 
@@ -307,6 +315,7 @@ Some of the information these charts include:
 
 In the simulation above we search, browse, and edit. We can make each process as an object (objects are native Scala singletons):
 
+#### Transforming processes into Scala objects
 ```scala
 object Search {
 
@@ -335,18 +344,21 @@ object Edit {
 
 We can do the scenario as follows now:
 
+#### Scenario using objects
 ```scala
 val scn = scenario("Scenario Name").exec(Search.search, Browse.browse, Edit.edit)
 ```
 
 We can increase the number of users for load testing simply by editing the last line in the simulation `computerdatabase.BasicSimulation`:
 
+#### Increasing the number of users at once
 ```bash
 setUp(scn.inject(atOnceUsers(13)).protocols(httpConf))
 ```
 
 This will test load your server with 13 users at once. To make the test more realistic we can use `rampUsers` this will load the users over a period of time instead of using all users at the same moment:
 
+#### Ramp the users over a period of time
 ```bash
 setUp(
 users.inject(rampUsers(13) over (10 seconds)),
@@ -355,6 +367,7 @@ users.inject(rampUsers(13) over (10 seconds)),
 
 In the case above all users are using the exact same scenario for testing, we can change that and make each user have a random scenario by using `Feeders` we can do that by making a file called `search.csv` and save it under `~/user-files/data` then we can configure the simulation to some extent to randomize the scenario for each user:
 
+#### Using Feeders to randomize a scenario for each user
 ```bash
 object Search {
 
@@ -382,6 +395,7 @@ The above was a csv type feeder, there are many other types of feeders like:
 
 If you like to pass parameter via the terminal, like the number of users or the duration of the ramp for test loading, you can do so by adding the following to the simulation script:
 
+#### To pass parameter via terminal
 ```bash
 JAVA_OPTS="-Dusers=500 -Dramp=3600"
 
@@ -395,6 +409,7 @@ setUp(scn.inject(rampUsers(nbUsers) over (myRamp seconds)))
 
 For test loading a QBit example, we will use a simple rest server. When we ping the server will get a response as a `Hello World`, you can get the code from here:
 
+#### Clone QBit's simple rest server example
 ```bash
 git clone https://github.com/MammatusTech/Gatling-Course.git
 ```
@@ -499,6 +514,7 @@ First we will create a very simple simulation with Gatling to test load this sim
 
 Under `~/gatling-2.1.7/user-files/simulations` create a sub directory called `simplerestserver` then under 'simplerestserver' create a Scala file called `BasicSimulation.scala` and open it:
 
+#### Creating a file 'BasicSimulation.scala` under 'simplerestserver' sub directory
 ```bash
 mkdir /opt/gatling-2.1.7/user-files/simulations/simplerestserver
 
@@ -509,7 +525,7 @@ open BasicSimulation.scala
 
 Copy and Paste the following Scala code to 'BasicSimulation.scala':
 
-#### BasicSimulation.scala Listing. One user and one ping
+#### BasicSimulation.scala Listing. With one user and one ping
 
 ```scala
 package simplerestserver
@@ -537,6 +553,7 @@ This code will test load QBit's simple rest server. It is very simple, here it w
 
 Don't forget to run the simple rest server:
 
+#### Run simple rest server
 ```bash
 cd ~/simple-rest-server
 gradle runRestServer
@@ -544,12 +561,14 @@ gradle runRestServer
 
 Once we save `BasicSimulation.scala`, run Gatling:
 
+#### Run Gatling
 ```bash
 cd ~/gatling-2.1.7
 ./bin/gatling.sh
 ```
 If there is a syntax error with your scala code in `BasicSimulation.scala`, you might get something like the following when you run Gatling:
 
+#### If you have a syntax error in your Scala code
 ```bash
 00:26:29.550 [ERROR] i.g.c.ZincCompiler$ - /opt/gatling-2.1.6/user-files/simulations/simplerestserver/BasicSimulation.scala:24: unclosed string literal
 00:26:29.553 [ERROR] i.g.c.ZincCompiler$ -       .get("/myservice/ping“))
@@ -562,6 +581,7 @@ If there is a syntax error with your scala code in `BasicSimulation.scala`, you 
 
 If there was no errors, you will get something like the following options:
 
+#### Available simulations
 ```bash
 Choose a simulation number:
      [0] computerdatabase.BasicSimulation
@@ -575,6 +595,7 @@ Choose a simulation number:
 
 as you can see `simplerestserver.BasicSimulation` is one of the options now and we can choose it by hitting 6 and enter three times:
 
+#### Choosing a simulation
 ```bash
 6
 Select simulation id (default is 'basicsimulation'). Accepted characters are a-z, A-Z, 0-9, - and _
@@ -585,6 +606,7 @@ Simulation simplerestserver.BasicSimulation started...
 ```
 this will result in the following report:
 
+#### Report
 ```bash
 ================================================================================
 2015-07-02 01:08:28                                           0s elapsed
@@ -671,6 +693,7 @@ class BasicSimulation extends Simulation {
 
 `.repeat` is like a for loop in java, we are executing the ping 100 times, this will take a few minutes, also we are using 10 users at once plus another 10 users ramped up over 3 seconds. here is the bash report, will only show the global results:
 
+#### Report
 ```bash
 ================================================================================
 ---- Global Information --------------------------------------------------------
