@@ -1,4 +1,4 @@
-##Plan for article
+##Plan for this article
 
 In this article will compare the features of JMeter and Gatling. will also compare the results of a simple load test using both with the same scenario.
 
