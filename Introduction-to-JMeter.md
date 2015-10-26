@@ -27,7 +27,7 @@ You should see JMeter launched:
 
 The best way to explain how it works is to go over a simple example. Lets use JMeter to test load the following blog website __rick-hightower.blogspot.com__:
 
-- On the left pane right click test plan choose Add then Threads (users), here you can choose how many users or threads you would like to use for test loading lets keep it as one for now.
+- On the left pane right click test plan, choose Add then Threads (users), here you can choose how many users or threads you would like to use for test loading lets keep it as one for now.
 
 ![](http://1.bp.blogspot.com/-8sEfQC7Bgg4/VZsRaQSHiKI/AAAAAAAAAKQ/2V0TkuRVmt8/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B4.36.25%2BPM.png)
 
@@ -51,7 +51,7 @@ Here are the main keywords to read the report:
 
 __Sample #__: in this case it was 1 meaning there was only one response
 
-__Thead Name__: In this case `Thread Group 1-1` because we only have one script and one user in this example.
+__Thread Name__: In this case `Thread Group 1-1` because we only have one script and one user in this example.
 
 __Sample Time__: response time from the server was .726 seconds 
 
@@ -59,41 +59,41 @@ __Status__: was OK meaning no errors, and we got a response back from the server
 
 __Bytes__: around .2MB of data.
 
-__Latency__: is the time from the moment the request was sent to the moment the first byte was sent from the server, in this case it was 0.6s
+__Latency__: is the time from the moment the request was sent to the moment the first byte was sent from the server, in this case it was 0.6s.
 
-for this same example lets change `Loop Count` to 10 meaning make 10 requests then run JMeter:
+For this same example lets change `Loop Count` to 10 meaning make 10 requests then run JMeter:
 
 ![](http://3.bp.blogspot.com/-nySfzRakh5M/VZtXSvDk4AI/AAAAAAAAALA/nkuP8Tb7UZw/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B9.36.03%2BPM.png)
 
 
-lets change the number of threads/users to 4, so now we have 4 users and the number of loops are 10, then run JMeter:
+Lets change the number of threads/users to 4, so now we have 4 users and the number of loops are 10, then run JMeter:
 
 ![](http://2.bp.blogspot.com/-oZvjuxz180Q/VZtYjqXKnSI/AAAAAAAAALI/LoVAVUbASqk/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B9.41.18%2BPM.png)
 
 So each user will do 10 requests, and you can see that by checking `thread name` column where the number following the names alternate between 1-1, 1-2, 1-3, and 1-4, where 1 represents the scripts which is the HTTP request from __http://rick-hightower.blogspot.com/__ and the second number represents the user number. So in this test we are making 40 requests, 10 requests with each user.
 
-in the previous example we have loaded all 4 users at the same time, we can instead ramp-up the users over a period of time and we can use `Ramp-Up period (in seconds)` to set the time for loading users. 
+In the previous example we have loaded all 4 users at the same time, we can instead ramp-up the users over a period of time and we can use `Ramp-Up period (in seconds)` to set the time for loading users. 
 
 JMeter also has graphical reports. for this example we will use graphical report, lets also use 5 users and ramp them up over a 30 seconds intervals and run the loop forever, meaning it will stop executing requests only when we shut down JMeter. here are the settings to do so:
 
 ![](http://2.bp.blogspot.com/-W1ukbFRs3Cs/VZtc6xOydzI/AAAAAAAAALU/SPKmgA4sxro/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B9.59.56%2BPM.png)
 
-and to add the graphical report, __right click Thread Group --->Add ---> Listener ---> Graph Results__
+To add the graphical report, __right click Thread Group --->Add ---> Listener ---> Graph Results__
 
-save and run JMeter. Notice it will start graphing some valuable data, let it run for a minute then shut down  JMeter:
+Save and run JMeter. Notice it will start graphing some valuable data, let it run for a minute then shut down  JMeter:
 
 ![](http://1.bp.blogspot.com/-D5uNZZBA2wQ/VZtejJwkUqI/AAAAAAAAALg/_vNC2FaAZCs/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B10.06.24%2BPM.png)
 
-The above graphs are not a good example because it failed for alot of the requests i think because too many requests are executed very fast we need a timer to spread the requests, we will do it later when we test the QBit example because i don't want to play alot with the blog spot web site they might think i am doing some kind of an attack:)
+The above graphs are not a good example because it failed for alot of the requests i think because too many requests are executed very fast we need a timer to spread the requests, we will do it later when we test the QBit example because i don't want to play alot with the blog spot web site they might think i am doing some kind of an attack...
 
 There are many other types of report types here is snapshot of JMeter's Listeners:
 
 ![](http://1.bp.blogspot.com/-YwFaygrMkpc/VZthao7hUSI/AAAAAAAAALs/4mvw-Yksx1k/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B10.17.56%2BPM.png)
 
 
-##Helpfull info about JMeter 
+##Helpful information about JMeter 
 
-In this section we will cover important information about JMeter that hasn't been covered in the examples above.
+In this section we will cover some important information about JMeter that hasn't been covered in the examples above.
 
 If you are testing from behind a firewall/proxy server, you have to run `jmeter.bat` file from a command line with the following parameters:
 
@@ -145,20 +145,21 @@ __Assertions__: With assertions you can make sure that responses received from t
 __Listeners__: They provide information about the data gathered from all the tests JMeter performers, as we have seen before listeners can be in many forms such as graphical, tables, etc...
 
 
-##Using JMeter to test a simple rest server built with QBit
+##Using JMeter to test load QBit's simple rest server
 
-For test loading a QBit example, we will use a simple rest server, where when we ping it the response would be a `Hello World`, you can get the code from here:
+For test loading a QBit example, we will use a simple rest server, where when we ping it and get a `Hello World` response, you can get the code from here:
 
+####Clone QBit's simple rest server
 ```bash
 git clone https://github.com/fadihub/simple-rest-server.git
 ```
 
-here is the code listing:
+Here is the code listing:
 
 ####SimpleRestServer Listing
 
 ```java
-package io.advantageous.qbit.example.servers;
+package com.example;
 
 import io.advantageous.boon.core.Sys;
 import io.advantageous.qbit.annotation.RequestMapping;
@@ -167,6 +168,10 @@ import io.advantageous.qbit.server.ServiceEndpointServer;
 
 import java.util.Collections;
 import java.util.List;
+
+/**
+ * Created by fadi on 10/20/15.
+ */
 
 @SuppressWarnings("ALL")
 public class SimpleRestServer {
@@ -177,7 +182,6 @@ public class SimpleRestServer {
 
         final ServiceEndpointServer serviceEndpointServer = new EndpointServerBuilder().setPort(6060)
                 .build().initServices(new MyService()).startServer();
-
 
         Sys.sleep(1_000_000_000);
     }
@@ -195,7 +199,7 @@ public class SimpleRestServer {
         @RequestMapping
         public List puke() {
 
-            throw new IllegalStateException("Crap");
+            throw new IllegalStateException("Garbage");
         }
 
 
@@ -206,7 +210,6 @@ public class SimpleRestServer {
 ####build.gradle Listing
 
 ```gradle
-
 apply plugin: 'idea'
 apply plugin: 'java'
 apply plugin: 'jetty'
@@ -224,7 +227,7 @@ repositories {
 
 
 task runRestServer(type: JavaExec, dependsOn: 'classes') {
-    main = "com.example.RestServer"
+    main = "com.example.SimpleRestServer"
     classpath = sourceSets.main.runtimeClasspath
 }
 
@@ -233,10 +236,10 @@ dependencies {
 
 
 
-    compile group: 'io.advantageous.qbit', name: 'qbit-core', version: '0.8.10'
-    compile group: 'io.advantageous.qbit', name: 'qbit-boon', version: '0.8.10'
-    compile group: 'io.advantageous.qbit', name: 'qbit-vertx', version: '0.8.10'
-    compile group: 'io.advantageous.qbit', name: 'qbit-web', version: '0.8.10'
+    compile group: 'io.advantageous.qbit', name: 'qbit-core', version: '0.9.0.RELEASE'
+    compile group: 'io.advantageous.qbit', name: 'qbit-boon', version: '0.9.0.RELEASE'
+    compile group: 'io.advantageous.qbit', name: 'qbit-vertx', version: '0.9.0.RELEASE'
+    compile group: 'io.advantageous.qbit', name: 'qbit-web', version: '0.9.0.RELEASE'
 
     //logback dependencies
     compile 'ch.qos.logback:logback-core:1.1.3'
@@ -247,6 +250,7 @@ dependencies {
 
 First run the simple rest server:
 
+####Run simple rest server
 ```bash
 cd simple-rest-server
 gradle runRestServer
@@ -254,38 +258,39 @@ gradle runRestServer
 
 run JMeter:
 
+####Run JMeter
 ```bash
 cd ~/apache-jmeter-2.13/bin/
 sh ./jmeter.sh  
 ```
 
-this will open up the JMeter GUI as we have showed before:
+This will open up the JMeter GUI as we have showed before:
 
 ![](http://2.bp.blogspot.com/-HQOpqDVGsxo/VZrQrl1z69I/AAAAAAAAAJ0/pzvY1e19j2k/s1600/Screen%2BShot%2B2015-07-06%2Bat%2B12.01.13%2BPM.png)
 
 Lets create a testing script that will have the following characteristics:
 
-- add a thread group and call it testing a simple rest server (Right click Test Plan --->Add ---> Threads ---> Thread Group, then name the thread group `Testing simple rest server`)
-- add 8 users or threads that will be loaded at the same time 
-- executes unlimited requests, until we shut JMeter down
-- add a HTTP sampler and add the following server name __localhost__ and for port number __6060__ and the following path __/services/myservice/ping__ (right click Testing simple rest server ---> Add ---> Sampler ---> HTTP Request)
-- add a constant timer and make thread delay 600 ms (right click Testing simple rest server ---> Add ---> Timer ---> Constant Timer)
+- Add a thread group and call it testing a simple rest server (Right click Test Plan --->Add ---> Threads ---> Thread Group, then name the thread group `Testing simple rest server`).
+- Add 8 users or threads that will be loaded at the same time.
+- executes unlimited requests, until we shut JMeter down.
+- Add a HTTP sampler and add the following server name __localhost__ and for port number __6060__ and the following path __/services/myservice/ping__ (right click Testing simple rest server ---> Add ---> Sampler ---> HTTP Request).
+- Add a constant timer and make thread delay 600 ms (right click Testing simple rest server ---> Add ---> Timer ---> Constant Timer)
 - Add a listener `View data as table` and another one `Graph Results` (right click Testing simple rest server ---> Add ---> Listener ---> View Results in Table, right click Testing simple rest server --->Add ---> Listener ---> Graph Results)
 
-save it then run it, and let run for a few minutes, we will get the following results table format:
+Save it then run it, and let run for a few minutes, we will get the following results table format:
 
 ![](http://2.bp.blogspot.com/-Q-2U-WGWSNA/VZzPtcYq3HI/AAAAAAAAAMQ/vYvAH7VlsBs/s1600/Screen%2BShot%2B2015-07-08%2Bat%2B12.17.34%2BAM.png)
 
-the graphical format:
+The graphical format:
 
 ![](http://2.bp.blogspot.com/-QQRYZCzM0EU/VZzPtTizoeI/AAAAAAAAAMM/Qx1QTcmJK3o/s1600/Screen%2BShot%2B2015-07-08%2Bat%2B12.17.52%2BAM.png)
  
 Average response time for about 2000 request using 8 users is 556 ms. 
 
-Lets do one test matching the gatling one, 100 requests with 20 users, ramp them up over a period of 1 second, this would be a total of 2000 requests:
+Lets do one test matching the Gatling one, 100 requests with 20 users, ramp them up over a period of 1 second, this would be a total of 2000 requests:
 
 ![](http://3.bp.blogspot.com/-3PcAitnKoZY/VZzVBReX-PI/AAAAAAAAAMk/po6eVa_pjvs/s1600/Screen%2BShot%2B2015-07-08%2Bat%2B12.44.39%2BAM.png)
 
-the average response time for this test using JMeter is 532 ms, as the average response time for the same test using gatling was 671 ms.
+The average response time for this test using JMeter is 532 ms, as the average response time for the same test using Gatling was 671 ms.
 
 
